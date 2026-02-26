@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Maya Kanxu Bby</title>
+    <style>
+        :root {
+            --pastel-pink: #ffd1dc;
+            --deep-pink: #ff85a2;
+            --soft-white: rgba(255, 255, 255, 0.8);
+            --glass: rgba(255, 255, 255, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            overflow: hidden;
+            background: linear-gradient(-45deg, #ffdde1, #ee9ca7, #ffafbd, #ffc3a0);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #4a4a4a;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Background Elements --- */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- Music Control --- */
+        .music-ctrl {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 1px solid white;
+            transition: transform 0.3s;
+        }
+        .music-ctrl:hover { transform: scale(1.1); }
+
+        /* --- Main Card --- */
+        .container {
+            width: 90%;
+            max-width: 600px;
+            height: 500px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            position: relative;
+            transition: transform 0.5s ease;
+        }
+
+        .slide {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: slideIn 0.8s ease forwards;
+        }
+
+        .slide.active { display: flex; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 { font-size: 2.2rem; color: #d63384; margin-bottom: 20px; }
+        p { font-size: 1.1rem; line-height: 1.6; color: #5f5f5f; }
+
+        /* --- Typewriter --- */
+        .typewriter {
+            overflow: hidden;
+            border-right: 2px solid #ff85a2;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .15em;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: #ff85a2; } }
+
+        /* --- Gallery --- */
+        .gallery {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .gallery img {
+            width: 120px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.5s;
+        }
+        .gallery img:hover { transform: scale(1.1) rotate(2deg); }
+
+        /* --- Buttons --- */
+        .btn-nav {
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: white;
+            color: #ff85a2;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .btn-nav:hover {
+            background: #ff85a2;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .dots {
+            position: absolute;
+            bottom: 20px;
+            display: flex;
+            gap: 8px;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+        .dot.active { background: #ff85a2; width: 20px; border-radius: 10px; }
+
+        /* --- Final Effects --- */
+        .shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        .glow-flash {
+            animation: glow 1.5s ease;
+        }
+        @keyframes glow {
+            0% { box-shadow: 0 0 0px #fff; }
+            50% { box-shadow: 0 0 50px #fff, 0 0 100px #ff85a2; }
+            100% { box-shadow: 0 0 0px #fff; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-container"></canvas>
+
+    <div class="music-ctrl" onclick="toggleMusic()">
+        <span id="music-icon">🎵</span>
+        <audio id="bg-music" loop>
+            <source src="song.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="container" id="main-card">
+        <div class="slide active">
+            <h1 class="typewriter">Happy Birthday Maya ❤️</h1>
+            <p>Welcome to your digital corner of love, <b>Kanxu</b>.<br>I made this just for you.</p>
+            <button class="btn-nav" onclick="nextSlide()">Open My Heart</button>
+        </div>
+
+        <div class="slide">
+            <h1>To My Favorite Human</h1>
+            <p>Maya, every day with you feels like a beautiful dream I never want to wake up from. You are the "Bby" who turned my world into a masterpiece.</p>
+            <button class="btn-nav" onclick="nextSlide()">Continue...</button>
+        </div>
+
+        <div class="slide">
+            <h1>The Way I Feel</h1>
+            <p>It’s hard to put into words how much you mean to me, Kanxu. You’re my peace in the chaos and my light in the dark. I love you more than words can ever describe.</p>
+            <button class="btn-nav" onclick="nextSlide()">See Memories</button>
+        </div>
+
+        <div class="slide">
+            <h1>Our Moments</h1>
+            <div class="gallery">
+                <img src="photo1.jpg" alt="Memory 1">
+                <img src="photo2.jpg" alt="Memory 2">
+                <img src="photo3.jpg" alt="Memory 3">
+            </div>
+            <p style="margin-top: 15px;">Every photo is a story I’m glad I wrote with you.</p>
+            <button class="btn-nav" onclick="nextSlide()">My Promise</button>
+        </div>
+
+        <div class="slide">
+            <h1>My Promise to You</h1>
+            <p>I promise to hold your hand through every season. To choose you, Maya, over and over again, without a pause, without a doubt.</p>
+            <button class="btn-nav" onclick="nextSlide()">Final Surprise</button>
+        </div>
+
+        <div class="slide">
+            <h1>Forever & Always</h1>
+            <p>You are my everything, Maya Kanxu Bby. Ready for your birthday explosion?</p>
+            <button class="btn-nav" id="final-btn" onclick="triggerFinal()">I LOVE YOU! ❤️</button>
+        </div>
+
+        <div class="dots" id="dots-container"></div>
+    </div>
+
+    <script>
+        // --- Navigation Logic ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('dots-container');
+
+        // Create dots
+        slides.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.className = `dot ${i === 0 ? 'active' : ''}`;
+            dotsContainer.appendChild(dot);
+        });
+
+        function updateDots() {
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                slides[currentSlide].classList.remove('active');
+                currentSlide++;
+                slides[currentSlide].classList.add('active');
+                updateDots();
+            }
+        }
+
+        // --- Music Logic ---
+        const audio = document.getElementById('bg-music');
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                document.getElementById('music-icon').innerText = '⏸️';
+            } else {
+                audio.pause();
+                document.getElementById('music-icon').innerText = '🎵';
+            }
+        }
+
+        // --- Background Animation (Hearts & Sparkles) ---
+        const canvas = document.getElementById('canvas-container');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor(isEmoji = false) {
+                this.reset(isEmoji);
+            }
+            reset(isEmoji) {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + 100;
+                this.size = Math.random() * 15 + 10;
+                this.speedY = Math.random() * 1 + 0.5;
+                this.speedX = Math.sin(this.y) * 0.5;
+                this.opacity = Math.random() * 0.5 + 0.2;
+                this.isEmoji = isEmoji;
+                this.emoji = ['💖', '🌸', '✨', '☁️'][Math.floor(Math.random() * 4)];
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += Math.sin(this.y / 50);
+                if (this.y < -50) this.reset();
+            }
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.font = `${this.size}px serif`;
+                ctx.fillText(this.emoji, this.x, this.y);
+            }
+        }
+
+        for (let i = 0; i < 30; i++) particles.push(new Particle());
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // --- Final Surprise Logic ---
+        function triggerFinal() {
+            const card = document.getElementById('main-card');
+            card.classList.add('shake', 'glow-flash');
+            
+            // Emoji Explosion
+            for (let i = 0; i < 150; i++) {
+                createFirework();
+            }
+
+            // Confetti effect
+            setInterval(() => {
+                createConfetti();
+            }, 50);
+
+            document.getElementById('final-btn').innerText = "FOREVER YOURS! ✨";
+        }
+
+        function createFirework() {
+            const el = document.createElement('div');
+            const emojis = ['❤️', '🎂', '✨', '💖', '🥂', '🎉'];
+            el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            el.style.position = 'fixed';
+            el.style.left = '50%';
+            el.style.top = '50%';
+            el.style.fontSize = Math.random() * 30 + 20 + 'px';
+            el.style.transition = 'all 2s ease-out';
+            el.style.zIndex = '1000';
+            el.style.pointerEvents = 'none';
+            
+            document.body.appendChild(el);
+
+            const angle = Math.random() * Math.PI * 2;
+            const dist = Math.random() * 1000 + 100;
+            const x = Math.cos(angle) * dist;
+            const y = Math.sin(angle) * dist;
+
+            setTimeout(() => {
+                el.style.transform = `translate(${x}px, ${y}px) rotate(${Math.random() * 360}deg)`;
+                el.style.opacity = '0';
+            }, 10);
+
+            setTimeout(() => el.remove(), 2000);
+        }
+
+        function createConfetti() {
+            const conf = document.createElement('div');
+            conf.style.position = 'fixed';
+            conf.style.top = '-10px';
+            conf.style.left = Math.random() * 100 + 'vw';
+            conf.style.width = '10px';
+            conf.style.height = '10px';
+            conf.style.backgroundColor = ['#ff85a2', '#ffd1dc', '#fff', '#ffc3a0'][Math.floor(Math.random()*4)];
+            conf.style.borderRadius = '50%';
+            conf.style.zIndex = '999';
+            conf.style.pointerEvents = 'none';
+            document.body.appendChild(conf);
+
+            const animation = conf.animate([
+                { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+                { transform: `translateY(100vh) rotate(720deg)`, opacity: 0 }
+            ], { duration: Math.random() * 3000 + 2000 });
+
+            animation.onfinish = () => conf.remove();
+        }
+
+        // Parallax Effect
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+            document.getElementById('main-card').style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+    </script>
+</body>
+</html>
